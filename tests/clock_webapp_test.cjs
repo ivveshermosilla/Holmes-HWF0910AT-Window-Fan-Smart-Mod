@@ -12,12 +12,13 @@ function extract(name){
   return script.slice(start,end);
 }
 let offline=false,uptime=1000;
+let powerStatusCleared=false;
 const posts=[];
 const context=vm.createContext({
   Date,Promise,
   apiGet:async()=>{if(offline) throw new Error("offline");return {uptimeMs:uptime,time:{synced:true}}},
   apiPost:async(route,body)=>{posts.push({route,body});return {ok:true}},
-  applyStatus:()=>{},$:()=>({textContent:""}),tr:x=>x,setDot:()=>{}
+  applyStatus:()=>{},renderPowerButtons:()=>{powerStatusCleared=true},$:()=>({textContent:""}),tr:x=>x,setDot:()=>{}
 });
 vm.runInContext("let refreshBusy=false,clockConnectionObserved=false,clockDeviceUptime=0;\n"+extract("refreshStatus")+extract("syncTime"),context);
 (async()=>{
@@ -28,6 +29,7 @@ vm.runInContext("let refreshBusy=false,clockConnectionObserved=false,clockDevice
   assert.equal(posts.length,1);
   offline=true;
   await context.refreshStatus();
+  assert(powerStatusCleared);
   offline=false;uptime=2000;
   await context.refreshStatus();
   assert.equal(posts.length,2);

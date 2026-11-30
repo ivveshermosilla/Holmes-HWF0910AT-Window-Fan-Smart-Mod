@@ -1,5 +1,13 @@
 # Changelog
 
+## LittleFS UI v10 - 2026-11-30
+
+- Group direct ON HI, ON LOW, and OFF commands on the first toolbar row.
+  Sync, day/night, and language have their own row.
+- Indicate HI, LOW, or OFF from live controller status. Custom speeds leave the
+  preset controls unmarked.
+- Cancel pending slider changes when a direct power command is issued.
+
 ## 0.3.19-clock-reconnect - 2026-10-08
 
 - Request NTP after boot, LAN IP recovery, VAC recovery, AP client association,

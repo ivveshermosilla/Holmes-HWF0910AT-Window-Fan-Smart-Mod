@@ -123,9 +123,13 @@ button{color:inherit;touch-action:manipulation}
 .brand-copy{min-width:0}
 .brand h1{font-size:1.18rem;line-height:1.1;margin:0;font-weight:800;letter-spacing:0}
 .brand p{font-size:.78rem;margin:4px 0 0;color:var(--muted)}
-.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap;flex-shrink:0}
-.power-group{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:210px}
-.power-group .action-btn{justify-content:center;padding:0 10px}
+.top-actions{display:grid;gap:10px;flex:0 0 min(100%,324px)}
+.power-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.power-group .action-btn{min-height:44px;justify-content:center;gap:4px;padding:0 5px;line-height:1.1}
+.power-group .action-btn > [aria-hidden]{flex:none;font-size:.92rem}
+.power-group #powerOffTop{margin-left:8px}
+.utility-group{display:grid;grid-template-columns:44px 96px 48px;gap:8px;justify-content:end}
+.utility-group button{width:100%;justify-content:center}
 .icon-btn,.pill-btn,.action-btn{
   border:1px solid var(--line);
   background:var(--chip);
@@ -758,8 +762,8 @@ input[type=color]{
 .toast.show{opacity:1;transform:translate(-50%,-50%)}
 @media(max-width:560px){
   .topbar{align-items:stretch;flex-direction:column}
-  .top-actions{width:100%;justify-content:flex-start}
-  .action-btn.power{flex:1;justify-content:center}
+  .top-actions{flex:auto}
+  .utility-group{justify-content:center}
 }
 @media(max-width:420px){
   .big-temp{font-size:2.55rem}
@@ -848,12 +852,15 @@ input[type=color]{
     </div>
     <div class="top-actions">
       <div class="power-group">
-        <button class="action-btn good power" id="powerOnTop" type="button"><span>⏻</span><span data-i18n="powerOnHi">POWER ON (HI)</span></button>
-        <button class="action-btn danger power" id="powerOffTop" type="button"><span>⏻</span><span data-i18n="powerOff">Apagar</span></button>
+        <button class="action-btn good" id="powerOnTop" type="button" aria-pressed="false"><span aria-hidden="true">⏻</span><span data-i18n="powerOnHi">ON HI</span></button>
+        <button class="action-btn good" id="powerLowTop" type="button" aria-pressed="false"><span aria-hidden="true">⏻</span><span data-i18n="powerOnLow">ON LOW</span></button>
+        <button class="action-btn danger" id="powerOffTop" type="button" aria-pressed="false"><span aria-hidden="true">⏻</span><span data-i18n="powerOffShort">OFF</span></button>
       </div>
-      <button class="icon-btn" id="refreshBtn" type="button" aria-label="Actualizar">↻</button>
-      <button class="pill-btn" id="themeToggle" type="button" aria-label="Cambiar tema"><span class="theme-dot" aria-hidden="true"></span><span data-i18n="themeShort">Noche</span></button>
-      <button class="pill-btn" id="langToggle" type="button" aria-label="Cambiar idioma">EN</button>
+      <div class="utility-group">
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="Sync" title="Sync">↻</button>
+        <button class="pill-btn" id="themeToggle" type="button" aria-label="Cambiar tema"><span class="theme-dot" aria-hidden="true"></span><span data-i18n="themeShort">Noche</span></button>
+        <button class="pill-btn" id="langToggle" type="button" aria-label="Cambiar idioma">EN</button>
+      </div>
     </div>
   </header>
 
@@ -1126,7 +1133,7 @@ input[type=color]{
       useSlider:"Usar slider",mode:"Modo",noTemp:"Sin temperatura",apply:"Aplicar",
       predefinedMode:"Modo predefinido",tempOff:"Temp OFF",functionLeds:"Funcion actual",
       boardLed:"LED rojo ESP",
-      powerOnHi:"POWER ON (HI)",fanOn:"Encender",fanOff:"Apagar",history:"Ultimos 7 dias",noHistory:"Sin historico",
+      powerOnHi:"Encender HI",powerOnLow:"Encender LOW",powerOffShort:"Apagar",fanOn:"Encender",fanOff:"Apagar",history:"Ultimos 7 dias",noHistory:"Sin historico",
       physicalButton:"Boton fisico",active:"Activo",deviceHealth:"Salud del dispositivo",
       globalColor:"Color global",lightsOn:"Luces ON",dimmer:"Dimmer",code:"Codigo",name:"Nombre",
       preview:"Probar",save:"Guardar",indicators:"Indicadores",tapToggle:"toca para alternar",
@@ -1158,7 +1165,7 @@ input[type=color]{
       useSlider:"Use slider",mode:"Mode",noTemp:"No temperature",apply:"Apply",
       predefinedMode:"Predefined mode",tempOff:"Temp OFF",functionLeds:"Current function",
       boardLed:"ESP red LED",
-      powerOnHi:"POWER ON (HI)",fanOn:"ON",fanOff:"OFF",history:"Last 7 days",noHistory:"No history",
+      powerOnHi:"ON HI",powerOnLow:"ON LOW",powerOffShort:"OFF",fanOn:"ON",fanOff:"OFF",history:"Last 7 days",noHistory:"No history",
       physicalButton:"Physical button",active:"Active",deviceHealth:"Device health",
       globalColor:"Global color",lightsOn:"Lights ON",dimmer:"Dimmer",code:"Code",name:"Name",
       preview:"Preview",save:"Save",indicators:"Indicators",tapToggle:"tap to toggle",
@@ -1458,6 +1465,9 @@ input[type=color]{
       const key=el.dataset.i18n;
       if(T[state.lang][key]) el.textContent=T[state.lang][key];
     });
+    const syncButton=$("#refreshBtn");
+    syncButton.title=tr("sync");
+    syncButton.setAttribute("aria-label",syncButton.title);
     $("#themeToggle [data-i18n='themeShort']").textContent=state.lang==="es"?(state.theme==="dark"?"Noche":"Dia"):(state.theme==="dark"?"Night":"Day");
     $("#langToggle").textContent=state.lang.toUpperCase();
     $("#langToggle").setAttribute("aria-label",state.lang==="es"?"Idioma actual ES":"Current language EN");
@@ -1800,6 +1810,17 @@ input[type=color]{
     syncGlobalPickerFromLeds();
     renderWifiState(state.config.wifi||{});
   }
+  function renderPowerButtons(status){
+    let speed=status?.speed;
+    if(status?.fireAllowed===false) speed="OFF";
+    if(status?.sliders&&!sliderOn(status.sliders.sa)&&!sliderOn(status.sliders.sb)) speed="OFF";
+    for(const [id,value] of [["powerOnTop","HIGH"],["powerLowTop","LOW"],["powerOffTop","OFF"]]){
+      const button=$("#"+id);
+      const active=speed===value;
+      button.classList.toggle("active",active);
+      button.setAttribute("aria-pressed",String(active));
+    }
+  }
   function applyStatus(s){
     state.status=s||{};
     if(s.schedule&&Date.now()>=state.scheduleDirtyUntil) state.config.schedule=Object.assign({},s.schedule);
@@ -1868,8 +1889,7 @@ input[type=color]{
     $("#buttonEnabled").checked=!!(s.button&&s.button.enabled);
     $("#lightsOn").checked=!!s.lightsOn;
     if(s.ledDimmerPercent!==undefined&&Date.now()>=state.dimmerDirtyUntil) syncDimmerControl(s.ledDimmerPercent);
-    $("#powerOnTop").classList.toggle("active",fanModeOn(s));
-    $("#powerOffTop").classList.toggle("active",!fanModeOn(s));
+    renderPowerButtons(s);
     $("#fanOnBtn").classList.toggle("active",fanModeOn(s));
     $("#fanOffBtn").classList.toggle("active",!fanModeOn(s));
     $("#boostState").textContent=tr("startBoost")+": "+(fan.startBoostMs||2000)+" ms";
@@ -1906,6 +1926,7 @@ input[type=color]{
       }
     }).catch(err=>{
       clockConnectionObserved=false;
+      renderPowerButtons();
       $("#apiText").textContent=tr("apiError");
       setDot("#apiDot","bad");
       $("#syncText").textContent=err.message;
@@ -2006,18 +2027,25 @@ input[type=color]{
     state.speedDirtyUntil=Date.now()+3000;
     applyFan(false,state.sliderInputEnabled);
   }
-  function fanOnHigh(){
+  function cancelPendingSpeedChanges(){
+    clearTimeout(speedTimer);
+    clearTimeout(speedSaveTimer);
+  }
+  function fanOnPreset(speed){
+    cancelPendingSpeedChanges();
+    const label=tr(speed===2?"powerOnLow":"powerOnHi");
+    const percent=percentForOriginalSpeed(speed);
     state.sliderInputEnabled=false;
-    state.originalSpeed=1;
+    state.originalSpeed=speed;
     state.originalSetpointF=0;
-    writeLocal("fanOriginalSpeed","1");
+    writeLocal("fanOriginalSpeed",String(speed));
     writeLocal("fanOriginalSetpoint","0");
     writeLocal("fanSliderEnabled","0");
     syncSliderEnabledState();
-    setSpeedSelection(100);
-    return apiPost("/api/fan",{customEnabled:0,speedPercent:100,originalSpeed:1,setpointF:0,save:1}).then(()=>{
-      toast(tr("powerOnHi"));
-      log(tr("powerOnHi"));
+    setSpeedSelection(percent);
+    return apiPost("/api/fan",{customEnabled:0,speedPercent:percent,originalSpeed:speed,setpointF:0,save:1}).then(()=>{
+      toast(label);
+      log(label);
       refreshStatus();
     }).catch(()=>toast(state.lang==="es"?"Error encendiendo":"Power on error"));
   }
@@ -2174,6 +2202,7 @@ input[type=color]{
     }).catch(()=>toast(state.lang==="es"?"Error guardando LED":"LED save error"));
   }
   function powerOff(){
+    cancelPendingSpeedChanges();
     apiPost("/api/power-off",{}).then(()=>{
       toast(tr("activityPower"));
       log(tr("activityPower"));
@@ -2919,7 +2948,8 @@ input[type=color]{
       log(tr("activityLang"));
     });
     $("#refreshBtn").addEventListener("click",()=>refreshAll());
-    $("#powerOnTop").addEventListener("click",fanOnHigh);
+    $("#powerOnTop").addEventListener("click",()=>fanOnPreset(1));
+    $("#powerLowTop").addEventListener("click",()=>fanOnPreset(2));
     $("#powerOffTop").addEventListener("click",powerOff);
     $("#fanOnBtn").addEventListener("click",fanOn);
     $("#fanOffBtn").addEventListener("click",powerOff);

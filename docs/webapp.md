@@ -9,7 +9,10 @@ single-page application with Home/System views and glass-styled detail overlays.
 
 - Live LAN/AP-recovery, clock sync, zero-cross, and firmware indicators.
 - Temperature summary and seven-day hourly detail history.
-- Explicit POWER ON (HI) and Power off commands.
+- The top row offers direct ON HI, ON LOW, and OFF commands. The active
+  indicator follows the fan status reported by the ESP32. Custom speed leaves
+  the presets unmarked.
+- Sync, day/night, and language share a separate row.
 - Fan state, shared 85-100% control, HIGH/LOW/temperature presets, and sliders.
 - Global LED color/dimmer plus seven physical-function indicators.
 - Timer and mutually exclusive Weekly/Daily scheduling with 12-hour time wheels.
