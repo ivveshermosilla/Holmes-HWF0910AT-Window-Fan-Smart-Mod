@@ -52,18 +52,20 @@ without presenting normal accumulated dust as the owner's living conditions.
 
 ## Application
 
+These screenshots show the LittleFS UI v10 in a browser with demonstration
+data. The network name and example addresses are for documentation.
+
 ![Desktop Home](../assets/screenshots/desktop-home.png)
 
-Desktop Home view served by the installed firmware.
+Desktop Home with direct ON HI, ON LOW, and OFF controls and LOW active.
 
 ![Desktop System](../assets/screenshots/desktop-system.png)
 
-System diagnostics and separate firmware/LittleFS OTA controls. Household Wi-Fi
-and activity details were intentionally excluded from the portfolio capture.
+System diagnostics and separate firmware and LittleFS OTA controls.
 
 ![Mobile Home](../assets/screenshots/mobile-home.png)
 
-Installable mobile PWA layout.
+Mobile Home with the three power controls above Sync, theme, and language.
 
 ![Mobile schedule](../assets/screenshots/mobile-schedule.png)
 

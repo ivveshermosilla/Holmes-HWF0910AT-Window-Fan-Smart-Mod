@@ -21,11 +21,13 @@ corrections, safety decisions, hardware integration, firmware, and validation.
 
 ## Result
 
-![Desktop PWA](assets/screenshots/desktop-home.png)
+![Desktop PWA with the ON HI, ON LOW, and OFF toolbar; demo data](assets/screenshots/desktop-home.png)
 
 - Original 13-step short-press loop and volatile long-press memory behavior.
 - Safe OFF state whenever mains is newly detected.
 - HIGH, LOW, thermostat modes, and 85-100% phase-angle speed control.
+- Direct ON HI, ON LOW, and OFF on the top row, with Sync, day/night, and
+  language controls below.
 - Two-second full-power startup boost before a lower requested speed.
 - Seven addressable indicators that mirror the active fan function.
 - DS18B20 temperature, seven-day hourly history, timer, and weekly/daily schedule.
@@ -54,7 +56,7 @@ recorded in [AI-Assisted Development](docs/ai-assisted-development.md). Spanish 
 
 - Firmware: `0.3.19-clock-reconnect`
 - Target: ESP32-S3, 4 MB flash, no PSRAM assumption
-- Filesystem: LittleFS
+- Filesystem: LittleFS with PWA cache `hwf0910at-pwa-v10`
 - Web client: framework-free HTML/CSS/JavaScript PWA
 - Scheduled HIGH, LOW, and intermediate 85-100% speeds with a saved global LED dimmer
 - Persistent 24-hour controller log for reset, AC, command, and TRIAC timing causes

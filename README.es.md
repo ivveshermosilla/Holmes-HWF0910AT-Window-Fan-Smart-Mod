@@ -21,11 +21,13 @@ correcciones, las decisiones de seguridad, la integración y las pruebas.
 
 ## Resultado
 
-![PWA móvil](assets/screenshots/mobile-home.png)
+![PWA móvil con la barra ON HI, ON LOW y OFF y datos de demostración](assets/screenshots/mobile-home.png)
 
 - Secuencia original de 13 pasos y memoria volátil por pulsación larga.
 - Estado OFF cada vez que se detecta una nueva conexión a VAC.
 - Modos HIGH, LOW, termostato y velocidad por ángulo de fase entre 85 y 100%.
+- Controles directos de encendido HI, encendido LOW y apagado en la primera
+  fila de la barra. Sincronización, tema e idioma en la segunda.
 - Impulso de arranque de dos segundos a máxima potencia.
 - Siete indicadores direccionables sincronizados con la función real.
 - Temperatura DS18B20, historial horario de siete días, timer y horario semanal/diario.

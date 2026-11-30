@@ -19,7 +19,8 @@
 - DS18B20 live values with no current read-error accumulation.
 - MOC remains disarmed while OFF; commanded pulse count increments only when armed.
 - Four slider optocoupler channels expose live activity and Intake/Exhaust labels.
-- Desktop and mobile screenshots were captured directly from the installed PWA.
+- The gallery shows the LittleFS UI v10 in Chrome with demonstration data.
+  The HI, LOW, and OFF controls were also tested separately on the ESP32.
 - The operating sketch compiled at 1,077,365 bytes (82% of the app partition)
   with 50,380 bytes (15%) of global RAM. The sanitized public sketch compiled at
   1,077,233 bytes with the same global RAM use.
